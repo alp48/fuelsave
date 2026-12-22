@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FuelSave – Günstiger tanken. Einfach anfragen.</title>
+<meta name="description" content="Günstiger tanken: Anfrage stellen, wir rufen dich zurück.">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+:root{color-scheme:dark;--bg:#101312;--panel:#181d1b;--line:#323a36;--text:#f4f6f5;--mute:#a7b0ac;--green:#5fcf8a;--ink:#08150e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main,footer{max-width:30rem;margin:auto;padding:1.5rem 1.25rem}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.15rem}
+.logo svg{fill:var(--green)}
+h1{font-size:clamp(2.3rem,10vw,3.2rem);line-height:1.05;letter-spacing:-.03em;margin:2rem 0 .5rem}
+p{color:var(--mute);margin:.5rem 0}
+form,#ok{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.25rem;margin-top:1.5rem}
+label{display:block;margin-bottom:1rem;font-weight:600}
+select,input{display:block;width:100%;margin-top:.35rem;padding:.8rem;font:inherit;font-weight:400;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+button{width:100%;padding:1rem;margin-top:.5rem;font:700 1.05rem system-ui,sans-serif;background:var(--green);color:var(--ink);border:0;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+small{display:block;color:var(--mute);margin-top:.75rem}
+#err{color:#ffb4a8}
+#ok{text-align:center}
+#ok svg{stroke:var(--green)}
+ul{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:.75rem}
+li::before{content:"✓";color:var(--green);margin-right:.6rem}
+a{color:inherit}
+details{margin:.5rem 0;color:var(--mute)}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<main>
+<div class="logo"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 0C11 0 0 11.5 0 17a11 9 0 0 0 22 0C22 11.500 11 0 11 0Z"/></svg>FuelSave</div>
+<h1>Günstiger tanken.</h1>
+<p>Einfach Anfrage stellen – wir kümmern uns um den Rest.</p>
+
+<form id="f">
+<label>Kraftstoff
+<select name="kraftstoff" required><option value="">Bitte wählen</option><option>Super E5</option><option>Super E10</option><option>Super Plus</option><option>Diesel</option></select></label>
+<label>Tankmenge
+<select name="menge" required><option value="">Bitte wählen</option><option>30 Liter</option><option>40 Liter</option><option>50 Liter</option><option>Volltanken</option></select></label>
+<label>Fahrzeug (Marke, Modell, Farbe)
+<input name="fahrzeug" required minlength="3" maxlength="100" placeholder="BMW 320d, Schwarz"></label>
+<label>Telefonnummer
+<input name="telefon" type="tel" autocomplete="tel" required maxlength="25" placeholder="Deine Telefonnummer"></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="cf-turnstile" data-sitekey="DEIN_TURNSTILE_SITE_KEY" data-theme="dark" data-size="flexible"></div>
+<p id="err" role="alert"></p>
+<button>Anfrage senden</button>
+<small>Unverbindliche Anfrage, keine Buchung. Zahlung nur bar. Infos zu deinen Daten in der <a href="#datenschutz" onclick="document.getElementById('datenschutz').open=true">Datenschutzerklärung</a>.</small>
+</form>
+
+<div id="ok" hidden tabindex="-1">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.500 12.500 3 3 6-6.500"/></svg>
+<h2>Anfrage erfolgreich übermittelt!</h2>
+<p>Vielen Dank! Wir haben deine Tankanfrage erhalten und melden uns telefonisch bei dir, um alles Weitere zu besprechen.</p>
+<p>Das ist noch keine verbindliche Buchung.</p>
+</div>
+
+<ul><li>Sicher &amp; zuverlässig</li><li>Günstige Preise</li><li>Persönlicher Service</li></ul>
+</main>
+
+<footer>
+<details id="impressum"><summary>Impressum</summary>
+<p>Angaben gemäß § 5 DDG<br>[NAME / FIRMA]<br>[STRASSE, PLZ ORT]<br>E-Mail: [E-MAIL]<br>[ggf. Telefon, USt-IdNr., Registereintrag]</p></details>
+<details id="datenschutz"><summary>Datenschutzerklärung</summary>
+<p>Verantwortlich: [NAME / FIRMA, ANSCHRIFT, E-MAIL]</p>
+<p>Wir verarbeiten Kraftstoff, Menge, Fahrzeug, Telefonnummer und Zeitpunkt, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO).</p>
+<p>Dienstleister: Cloudflare (Hosting, Spam-Schutz Turnstile, dabei u. a. IP-Adresse und Browserdaten; Art. 6 Abs. 1 lit. f DSGVO) und Resend (E-Mail-Versand). Eine Übermittlung in die USA ist möglich.</p>
+<p>Die Website speichert die Anfrage in keiner eigenen Datenbank. E-Mails löschen wir nach [FRIST], soweit keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch und Beschwerde bei einer Datenschutzaufsichtsbehörde.</p></details>
+</footer>
+
+<script>
+const f=document.getElementById('f'),b=f.querySelector('button'),err=document.getElementById('err');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(b.disabled)return;
+  const d=Object.fromEntries(new FormData(f));
+  const digits=d.telefon.replace(/\D/g,'').length;
+  if(!/^\+?[\d\s\/()-]+$/.test(d.telefon)||digits<7||digits>15){err.textContent='Bitte gib eine gültige Telefonnummer ein.';return}
+  b.disabled=true;b.textContent='Wird gesendet …';err.textContent='';
+  try{
+    const r=await fetch('/api/anfrage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+    const j=await r.json();
+    if(!r.ok||!j.ok)throw new Error(j.fehler);
+    f.hidden=true;const ok=document.getElementById('ok');ok.hidden=false;ok.focus();
+  }catch(x){
+    err.textContent=(x instanceof SyntaxError||x instanceof TypeError||!x.message)?'Senden hat nicht geklappt. Bitte versuch es noch einmal.':x.message;
+    b.disabled=false;b.textContent='Anfrage senden';
+    window.turnstile?.reset();
+  }
+});
+</script>
+</body>
+</html>
